@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les amis – Französisch Klasse 8</title>
+<style>
+:root{--or:#c2410c;--or-d:#7c2d12;--or-l:#ffedd5;--orange:#f97316;--red:#dc2626;--red-l:#fee2e2;--cream:#fff8e7;--ink:#14213d;--ok:#15803d;--ok-l:#dcfce7;--no:#dc2626;--no-l:#fee2e2;--r:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Abadi,"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(circle at 1px 1px,#eadfc4 1.2px,transparent 0);background-size:18px 18px;line-height:1.5}
+header.top{background:linear-gradient(90deg,#b91c1c,#ea580c);color:#fff;border-bottom:6px solid var(--orange);padding:.9rem 1rem}
+.top-in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(1.4rem,4vw,2.1rem);letter-spacing:.5px;text-shadow:3px 3px 0 var(--or-d)}
+.top h1 small{display:block;font-size:.85rem;font-weight:400;opacity:.9;text-shadow:none;letter-spacing:0}
+.hud{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink);padding:.4rem .8rem;min-width:220px}
+.hud .lv{font-weight:700}
+.xpbar{height:12px;background:#e5e7eb;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:.25rem}
+.xpbar i{display:block;height:100%;background:var(--orange);width:0;transition:width .4s}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:3px solid var(--ink);padding:.6rem .5rem}
+.tabs-in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{font:inherit;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:.35rem .9rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.tab:hover{background:var(--or-l)}
+.tab.on{background:var(--red);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 1rem 3rem}
+.sec{display:none}.sec.on{display:block}
+h2{color:var(--or-d);margin:1.2rem 0 .2rem;font-size:1.6rem}
+h3{margin:.2rem 0 .6rem;color:var(--or-d)}
+.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:5px 5px 0 var(--ink);padding:1rem 1.2rem;margin:1rem 0}
+.card.blue{background:var(--or-l)}.card.red{background:var(--red-l)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tbl{border-collapse:collapse;width:100%;font-size:.95rem;margin:.4rem 0}
+.tbl th{background:var(--or);color:#fff;text-align:left;padding:.4rem .6rem;border:2px solid var(--ink)}
+.tbl td{padding:.35rem .6rem;border:2px solid var(--ink);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#fff7ed}
+.tblwrap{overflow-x:auto}
+.stem{color:var(--or);font-weight:700}.end{color:var(--red);font-weight:700}
+.note{background:#fff3c4;border:2px dashed var(--ink);border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}
+.de{color:#555;font-size:.9rem}
+.btn{font:inherit;font-weight:700;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:.5rem 1.1rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn.alt{background:var(--or)}.btn.ghost{background:#fff;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.lvl{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lvl .ic{font-size:2rem}
+.lvl .st{letter-spacing:2px}
+.qhead{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
+.bar{height:12px;background:#e5e7eb;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin:.5rem 0 1rem}
+.bar i{display:block;height:100%;background:var(--or)}
+.prompt{font-size:1.25rem;margin:.5rem 0 1rem}
+.prompt .em{font-size:1.6rem}
+.gap{font:inherit;font-size:1.1rem;border:0;border-bottom:3px solid var(--or);background:var(--or-l);padding:.15rem .45rem;border-radius:6px;min-width:6ch;max-width:100%}
+.gap.wide{display:block;width:100%;max-width:520px;margin-top:.6rem}
+.gap.ok{background:var(--ok-l);border-color:var(--ok)}.gap.no{background:var(--no-l);border-color:var(--no)}
+.story{line-height:2.4}
+.hint{color:#555;font-size:.9rem}
+.accs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem}
+.acc{font:inherit;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:.1rem .55rem;cursor:pointer;min-width:2rem}
+.fb{margin-top:1rem;border-radius:10px;padding:.0rem .8rem}
+.fb.ok{background:var(--ok-l);border:2px solid var(--ok);padding:.5rem .8rem}
+.fb.no{background:var(--no-l);border:2px solid var(--no);padding:.5rem .8rem}
+.fb:empty{display:none}
+.qfoot{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.opts{display:grid;gap:.6rem}
+.opt{font:inherit;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:.6rem .9rem;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--or-l)}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.no{background:var(--no-l);border-color:var(--no)}
+.slot{min-height:3.2rem;border:3px dashed var(--or);border-radius:12px;padding:.5rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.8rem}
+.pool{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font:inherit;border:2px solid var(--ink);border-radius:99px;background:#fff;padding:.3rem .85rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.chip.pk{background:var(--or-l)}
+.fcard{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:1.6rem;cursor:pointer;border:3px solid var(--ink);border-radius:var(--r);background:var(--or-l);box-shadow:5px 5px 0 var(--ink);padding:1rem;width:100%;font-family:inherit;color:inherit}
+.fcard.back{background:var(--red-l)}
+.fcard .em{font-size:3rem}
+.fcard small{font-size:.85rem;color:#555;margin-top:.6rem}
+.result{text-align:center}
+.result .big{font-size:1.6rem;font-weight:700;margin:.2rem}
+.result .stars{font-size:2rem}
+.badges{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.badge{border:3px solid var(--ink);border-radius:var(--r);padding:.7rem;background:#fff;text-align:center}
+.badge .ic{font-size:2.2rem;filter:grayscale(1);opacity:.4}
+.badge.got{background:#fff3c4;box-shadow:4px 4px 0 var(--ink)}
+.badge.got .ic{filter:none;opacity:1}
+.veil{filter:blur(7px);cursor:pointer;user-select:none}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:99px;border:3px solid var(--red);z-index:20;max-width:90vw;text-align:center}
+footer{text-align:center;color:#666;font-size:.85rem;padding:1rem}
+.search{font:inherit;border:3px solid var(--ink);border-radius:10px;padding:.35rem .7rem}
+.combo{color:var(--red);font-weight:700}
+.gain{font-weight:700;color:var(--or-d)}
+.hud2{font-size:.85rem;margin-top:.3rem;display:flex;flex-wrap:wrap;gap:.2rem .8rem}
+.vt{min-width:860px}.vt td,.vt th{white-space:nowrap}
+.conf{position:fixed;top:-2rem;z-index:30;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+@media print{
+  header.top,nav.tabs,.no-print,footer{display:none!important}
+  body{background:#fff}
+  main .sec{display:none!important}
+  body[data-print="spick"] #sec-spick{display:block!important}
+  body[data-print="vocab"] #sec-vocab{display:block!important}
+  body[data-print="vocab"] #sec-vocab>*:not(#vocabListWrap){display:none!important}
+  body[data-print="verbs"] #sec-verbs{display:block!important}
+  body[data-print="verbs"] #sec-verbs .levels,body[data-print="verbs"] #sec-verbs .quizhost{display:none!important}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <h1>🤝 Les amis, c'est la vie !<small>Französisch Klasse 8 · Imparfait · Adverbes · Verbes irréguliers · Vocabulaire</small></h1>
+    <div class="hud" aria-live="polite">
+      <div class="lv"><span id="lvIcon">🌱</span> <span id="lvName">Débutant(e)</span> · <span id="xp">0</span> XP</div>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <div class="hud2"><span id="dayStreak">🔥 0 Tage in Folge</span><span id="goalTxt">🎯 0/30 XP heute</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Bereiche">
+  <div class="tabs-in">
+    <button class="tab on" data-tab="start">🏠 Start</button>
+    <button class="tab" data-tab="spick">📘 Spickzettel</button>
+    <button class="tab" data-tab="imp">⏪ Imparfait</button>
+    <button class="tab" data-tab="adv">🔤 Adverbes</button>
+    <button class="tab" data-tab="verbs">🧩 Verbes irréguliers</button>
+    <button class="tab" data-tab="vocab">🗂️ Vocabulaire</button>
+    <button class="tab" data-tab="trophy">🏆 Boss &amp; Abzeichen</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- START -->
+<section class="sec on" id="sec-start">
+  <h2>Bienvenue !</h2>
+  <div class="card blue">
+    <p>Hier übst du alles rund um das Thema <b>l'amitié</b> (Freundschaft): das <b>Imparfait</b>, <b>Adverbien</b>, <b>unregelmäßige Verben</b> und den <b>Wortschatz</b> zu Freundschaft und Gefühlen.</p>
+    <p>Sammle <b>XP</b>, steige im Level auf und hole dir alle Abzeichen!</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>📘 1. Lesen</h3><p>Im <b>Spickzettel</b> findest du alle Regeln auf einen Blick.</p><button class="btn alt" data-go="spick">Zum Spickzettel</button></div>
+    <div class="card"><h3>⏪ 2. Imparfait</h3><p>Drei Level: Formen erkennen, Lücken füllen, Fehlerjagd.</p><button class="btn" data-go="imp">Los geht's</button></div>
+    <div class="card"><h3>🔤 3. Adverbes</h3><p>Adverbien bilden, einsetzen und richtig im Satz platzieren.</p><button class="btn" data-go="adv">Los geht's</button></div>
+    <div class="card"><h3>🧩 4. Verbes irréguliers</h3><p>Übersicht und 5 Level zu 20 unregelmäßigen Verben.</p><button class="btn" data-go="verbs">Los geht's</button></div>
+    <div class="card"><h3>🗂️ 5. Vokabeln</h3><p>Karteikarten, Multiple Choice, Tippen und eine Vokabelliste.</p><button class="btn" data-go="vocab">Los geht's</button></div>
+    <div class="card"><h3>👑 6. Boss</h3><p>Imparfait <i>und</i> Adverbien in einer kleinen Geschichte.</p><button class="btn alt" data-go="trophy">Zum Boss</button></div>
+  </div>
+  <div class="card red">
+    <h3>So funktioniert das Punktesystem</h3>
+    <ul>
+      <li>Für jede Aufgabe, die du <b>zum ersten Mal richtig</b> löst, gibt es XP (Karteikarten: 5 XP, alles andere: 10 XP).</li>
+      <li>🔥 <b>Combo:</b> Bei 3 richtigen Antworten in Folge gibt es +5 XP Bonus, bei 6 in Folge +10 XP pro Aufgabe.</li>
+      <li>🎯 <b>Tagesziel:</b> Sammle jeden Tag 30 XP. Wer das Ziel an mehreren Tagen hintereinander schafft, baut eine Tage-Serie auf.</li>
+      <li>⭐ Wiederholen lohnt sich trotzdem: Du bekommst bis zu 3 Sterne pro Level und Abzeichen.</li>
+      <li>Dein Fortschritt wird nur in deinem Browser gespeichert. Es werden keine Daten verschickt.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SPICKZETTEL -->
+<section class="sec" id="sec-spick">
+  <h2>📘 Grammatikspickzettel</h2>
+  <p class="no-print"><button class="btn ghost" id="printSpick">🖨️ Spickzettel drucken</button></p>
+
+  <div class="card">
+    <h3>⏪ Le imparfait – Bildung</h3>
+    <ol>
+      <li>Nimm die <b>nous-Form</b> im Présent: <i>nous parl<b>ons</b></i></li>
+      <li>Streiche die Endung <b>-ons</b>: <span class="stem">parl-</span></li>
+      <li>Hänge die <span class="end">Imparfait-Endung</span> an:</li>
+    </ol>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Person</th><th>Endung</th><th>parler</th><th>finir</th><th>être (ét-)</th></tr>
+      <tr><td>je / j'</td><td class="end">-ais</td><td>je <span class="stem">parl</span><span class="end">ais</span></td><td>je <span class="stem">finiss</span><span class="end">ais</span></td><td>j'<span class="stem">ét</span><span class="end">ais</span></td></tr>
+      <tr><td>tu</td><td class="end">-ais</td><td>tu <span class="stem">parl</span><span class="end">ais</span></td><td>tu <span class="stem">finiss</span><span class="end">ais</span></td><td>tu <span class="stem">ét</span><span class="end">ais</span></td></tr>
+      <tr><td>il / elle / on</td><td class="end">-ait</td><td>il <span class="stem">parl</span><span class="end">ait</span></td><td>il <span class="stem">finiss</span><span class="end">ait</span></td><td>il <span class="stem">ét</span><span class="end">ait</span></td></tr>
+      <tr><td>nous</td><td class="end">-ions</td><td>nous <span class="stem">parl</span><span class="end">ions</span></td><td>nous <span class="stem">finiss</span><span class="end">ions</span></td><td>nous <span class="stem">ét</span><span class="end">ions</span></td></tr>
+      <tr><td>vous</td><td class="end">-iez</td><td>vous <span class="stem">parl</span><span class="end">iez</span></td><td>vous <span class="stem">finiss</span><span class="end">iez</span></td><td>vous <span class="stem">ét</span><span class="end">iez</span></td></tr>
+      <tr><td>ils / elles</td><td class="end">-aient</td><td>ils <span class="stem">parl</span><span class="end">aient</span></td><td>ils <span class="stem">finiss</span><span class="end">aient</span></td><td>ils <span class="stem">ét</span><span class="end">aient</span></td></tr>
+    </table></div>
+    <div class="note">👂 <b>-ais, -ais, -ait</b> und <b>-aient</b> klingen gleich. Nur <b>nous</b> (-ions) und <b>vous</b> (-iez) hörst du anders.</div>
+  </div>
+
+  <div class="card">
+    <h3>⏪ Imparfait – Stämme &amp; Besonderheiten</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Infinitiv</th><th>nous-Form (Présent)</th><th>Stamm</th><th>Beispiel</th></tr>
+      <tr><td>faire</td><td>nous fais<b>ons</b></td><td class="stem">fais-</td><td>je faisais</td></tr>
+      <tr><td>avoir</td><td>nous av<b>ons</b></td><td class="stem">av-</td><td>j'avais</td></tr>
+      <tr><td>aller</td><td>nous all<b>ons</b></td><td class="stem">all-</td><td>j'allais</td></tr>
+      <tr><td>prendre</td><td>nous pren<b>ons</b></td><td class="stem">pren-</td><td>je prenais</td></tr>
+      <tr><td>voir</td><td>nous voy<b>ons</b></td><td class="stem">voy-</td><td>je voyais</td></tr>
+      <tr><td>dire</td><td>nous dis<b>ons</b></td><td class="stem">dis-</td><td>je disais</td></tr>
+      <tr><td>être <i>(Ausnahme)</i></td><td>nous sommes</td><td class="stem">ét-</td><td>j'étais</td></tr>
+    </table></div>
+    <div class="grid">
+      <div class="note"><b>Verben auf -ger:</b><br>je mange<b>ais</b>, il mange<b>ait</b>, ils mange<b>aient</b><br>aber: nous mang<b>ions</b>, vous mang<b>iez</b><br><span class="de">Das e bleibt vor a, vor i fällt es weg.</span></div>
+      <div class="note"><b>Verben auf -cer:</b><br>je commen<b>ç</b>ais, il commen<b>ç</b>ait, ils commen<b>ç</b>aient<br>aber: nous commen<b>c</b>ions, vous commen<b>c</b>iez<br><span class="de">Das ç steht vor a, vor i genügt ein c.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⏪ Imparfait – Wann benutze ich es?</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Verwendung</th><th>Beispiel</th><th>Deutsch</th></tr>
+      <tr><td>Beschreibung, Zustand in der Vergangenheit</td><td>Léa était toujours de bonne humeur.</td><td class="de">Léa war immer gut gelaunt.</td></tr>
+      <tr><td>Gewohnheit, Wiederholung</td><td>Nous jouions ensemble tous les jours.</td><td class="de">Wir spielten jeden Tag zusammen.</td></tr>
+      <tr><td>Gefühle, Alter, Hintergrund</td><td>J'avais huit ans et j'étais heureux.</td><td class="de">Ich war acht und war glücklich.</td></tr>
+      <tr><td>Gleichzeitigkeit</td><td>Pendant qu'elle lisait, il écoutait de la musique.</td><td class="de">Während sie las, hörte er Musik.</td></tr>
+    </table></div>
+    <div class="note">🔔 <b>Signalwörter:</b> souvent, toujours, d'habitude, tous les jours, chaque été, parfois, autrefois, à cette époque-là, quand j'étais petit(e) …</div>
+  </div>
+
+  <div class="card">
+    <h3>🔤 Les adverbes – Bildung</h3>
+    <p>Ein Adverb sagt, <b>wie</b>, <b>wann</b>, <b>wo</b> oder <b>wie oft</b> etwas passiert. Es ist <b>unveränderlich</b>: Du gleichst es nie an.</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Regel</th><th>Adjektiv → Adverb</th></tr>
+      <tr><td><b>Normalfall:</b> weibliche Form + <span class="end">-ment</span></td><td>heureux → heureuse → <b>heureusement</b><br>doux → douce → <b>doucement</b><br>lent → lente → <b>lentement</b><br>franc → franche → <b>franchement</b><br>triste → <b>tristement</b></td></tr>
+      <tr><td>Männliche Form endet auf <b>Vokal</b> (-i, -é, -u): männliche Form + <span class="end">-ment</span></td><td>vrai → <b>vraiment</b><br>poli → <b>poliment</b><br>absolu → <b>absolument</b></td></tr>
+      <tr><td><b>-ant</b> → <span class="end">-amment</span><br><b>-ent</b> → <span class="end">-emment</span></td><td>constant → <b>constamment</b><br>évident → <b>évidemment</b></td></tr>
+      <tr><td><b>Unregelmäßig</b></td><td>bon → <b>bien</b><br>mauvais → <b>mal</b><br>gentil → <b>gentiment</b></td></tr>
+    </table></div>
+    <div class="note"><b>Häufige Adverbien ohne -ment:</b> bien, mal, vite, très, trop, assez, beaucoup, souvent, toujours, jamais, déjà, ensemble</div>
+  </div>
+
+  <div class="card">
+    <h3>🔤 Les adverbes – Stellung im Satz</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Wo?</th><th>Beispiel</th></tr>
+      <tr><td>Présent / Imparfait: <b>nach dem Verb</b></td><td>Elle parle <b>doucement</b>.<br>Il écoutait <b>attentivement</b>.<br>Clara parlait <b>toujours</b> doucement.</td></tr>
+      <tr><td>Passé composé: kurze Adverbien (bien, mal, déjà, souvent, toujours, beaucoup, vraiment) <b>zwischen Hilfsverb und Participe passé</b></td><td>Ils ont <b>toujours</b> passé du temps ensemble.<br>Elle a <b>bien</b> exprimé ses sentiments.</td></tr>
+      <tr><td>Adverbien auf -ment stehen im Passé composé oft <b>nach dem Participe</b></td><td>Elle a répondu <b>poliment</b>.</td></tr>
+      <tr><td>Satzadverbien (heureusement, malheureusement) <b>am Satzanfang</b>, danach ein Komma</td><td><b>Heureusement</b>, Paul a des amis.<br><b>Malheureusement</b>, ils ont une dispute.</td></tr>
+      <tr><td>Vor einem <b>Adjektiv</b> stehen très, trop, assez, vraiment</td><td>Il est <b>très</b> triste.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- IMPARFAIT -->
+<section class="sec" id="sec-imp">
+  <h2>⏪ Imparfait</h2>
+  <p>Wähle ein Level. Tipp: Schau bei Bedarf in den Spickzettel.</p>
+  <div class="levels"></div>
+  <div class="quizhost" hidden></div>
+</section>
+
+<!-- ADVERBES -->
+<section class="sec" id="sec-adv">
+  <h2>🔤 Adverbes</h2>
+  <p>Wähle ein Level. Tipp: Schau bei Bedarf in den Spickzettel.</p>
+  <div class="levels"></div>
+  <div class="quizhost" hidden></div>
+</section>
+
+<!-- UNREGELMÄSSIGE VERBEN -->
+<section class="sec" id="sec-verbs">
+  <h2>🧩 Verbes irréguliers</h2>
+  <div id="verbOverview">
+    <div class="card blue">
+      <h3>🔑 Merkhilfen</h3>
+      <ul>
+        <li><b>ils / elles</b> mit <b>-ont</b>: ils <b>sont</b>, <b>ont</b>, <b>font</b>, <b>vont</b></li>
+        <li><b>vous</b> mit <b>-tes</b>: vous <b>êtes</b>, <b>faites</b>, <b>dites</b></li>
+        <li><b>je / tu / il</b> mit <b>-s, -s, -t</b>: faire, vivre, croire, connaître, boire, dire, écrire, lire, savoir, voir, devoir. Bei mettre (mets, mets, met) und prendre (prends, prends, prend) bleibt der Endkonsonant des Stamms.</li>
+        <li><b>-x, -x, -t</b>: pouvoir (peux, peux, peut) und vouloir (veux, veux, veut)</li>
+        <li><b>ouvrir</b> wird wie ein -er-Verb konjugiert: j'ouvre, tu ouvres, il ouvre</li>
+        <li><b>Mehrere Stämme:</b> boire (bois / buvons / boivent), venir (viens / venons / viennent), prendre (prends / prenons / prennent), devoir (dois / devons / doivent), voir (vois / voyons / voient), croire (crois / croyons / croient)</li>
+        <li><b>Passé composé mit être:</b> aller und venir (je suis allé, je suis venu). Die anderen Verben dieser Liste bilden es mit avoir.</li>
+        <li><b>Imparfait-Stamm</b> = nous-Form ohne -ons (Ausnahme: être → ét-)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📋 Übersicht: Présent, Participe passé, Imparfait-Stamm</h3>
+      <div class="row no-print">
+        <input class="search" id="verbQ" type="search" placeholder="Verb suchen …" aria-label="Verb suchen">
+        <label><input type="checkbox" id="hideVerbs"> Formen verdecken</label>
+        <button class="btn ghost" id="printVerbs" type="button">🖨️ Drucken</button>
+      </div>
+      <p class="hint no-print">Verdeckte Formen erscheinen, wenn du darauf klickst. So kannst du dich selbst abfragen.</p>
+      <div class="tblwrap"><table class="tbl vt"><thead><tr><th>Infinitif</th><th>je</th><th>tu</th><th>il/elle/on</th><th>nous</th><th>vous</th><th>ils/elles</th><th>Participe passé</th><th>Imparfait-Stamm</th></tr></thead><tbody id="verbBody"></tbody></table></div>
+    </div>
+    <h2 class="no-print">🎮 Üben</h2>
+  </div>
+  <div class="levels"></div>
+  <div class="quizhost" hidden></div>
+</section>
+
+<!-- VOKABELN -->
+<section class="sec" id="sec-vocab">
+  <h2>🗂️ Vocabulaire : l'amitié et les sentiments</h2>
+  <div id="vmodes">
+    <div class="grid">
+      <div class="card"><h3>🃏 Karteikarten</h3><p class="de">Französisch ansehen, umdrehen, selbst bewerten.</p><button class="btn" data-vm="flash">Starten</button></div>
+      <div class="card"><h3>🎯 Multiple Choice</h3><p class="de">10 Fragen, wähle die richtige Antwort.</p><div class="row"><button class="btn alt" data-vm="mc-fr2de">FR → DE</button><button class="btn alt" data-vm="mc-de2fr">DE → FR</button></div></div>
+      <div class="card"><h3>⌨️ Tippen</h3><p class="de">7 Vokabeln pro Runde. Achte auf Akzente!</p><div class="row"><button class="btn" data-vm="t-de2fr">DE → FR</button><button class="btn" data-vm="t-fr2de">FR → DE</button></div></div>
+    </div>
+    <div class="note">💡 Bei Wörtern mit zwei Formen (z. B. <i>heureux/heureuse</i>) schreibst du <b>beide</b> Formen. Ob du dazwischen Schrägstrich, Komma oder Semikolon setzt, ist egal.</div>
+  </div>
+  <div class="quizhost" hidden></div>
+  <div class="card" id="vocabListWrap">
+    <h3>📋 Vokabelliste</h3>
+    <div class="row no-print">
+      <input class="search" id="vq" type="search" placeholder="Suchen …" aria-label="Vokabeln suchen">
+      <label><input type="checkbox" id="hideFr"> Französisch verdecken</label>
+      <label><input type="checkbox" id="hideDe"> Deutsch verdecken</label>
+      <button class="btn ghost" id="printVocab">🖨️ Drucken</button>
+    </div>
+    <p class="hint no-print">Verdeckte Wörter erscheinen, wenn du darauf klickst.</p>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Français</th><th></th><th>Deutsch</th></tr></thead><tbody id="vbody"></tbody></table></div>
+  </div>
+</section>
+
+<!-- BOSS & BADGES -->
+<section class="sec" id="sec-trophy">
+  <h2>👑 Boss-Level</h2>
+  <p>Hier kommt alles zusammen: Imparfait <i>und</i> Adverbien.</p>
+  <div class="levels"></div>
+  <div class="quizhost" hidden></div>
+  <h2>🏅 Deine Abzeichen</h2>
+  <div class="badges" id="badges"></div>
+  <p class="no-print"><button class="btn ghost" id="resetAll">🗑️ Fortschritt zurücksetzen</button></p>
+</section>
+
+</main>
+<footer>Klasse 8 · Französisch · Thema „L'amitié et les sentiments“ · Dein Fortschritt bleibt in deinem Browser.</footer>
+<div id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Helfer ---------- */
+const $=(s,el)=>(el||document).querySelector(s);
+const $$=(s,el)=>Array.from((el||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const KEY='amis-f8-v1';
+const store={
+  get(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}},
+  set(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}},
+  clear(){try{localStorage.removeItem(KEY);}catch(e){}}
+};
+const GOAL=30;
+let S=Object.assign({xp:0,solved:{},best:{},badges:{},bestStreak:0,day:'',dayXp:0,dayStreak:0,lastGoalDay:''},store.get()||{});
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function rollDay(){const t=dstr(new Date());if(S.day!==t){S.day=t;S.dayXp=0;}}
+function addXp(n){
+  rollDay();S.xp+=n;S.dayXp+=n;
+  const t=dstr(new Date());
+  if(S.dayXp>=GOAL&&S.lastGoalDay!==t){
+    const y=dstr(new Date(Date.now()-864e5));
+    S.dayStreak=(S.lastGoalDay===y)?(S.dayStreak||0)+1:1;
+    S.lastGoalDay=t;
+    toast('🎯 Tagesziel erreicht ! Serie: '+S.dayStreak+(S.dayStreak===1?' Tag':' Tage'));
+  }
+}
+function confetti(){
+  const em=['🎉','⭐','🔥','🧡','❤️','✨'];
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span');s.className='conf';s.textContent=em[i%em.length];
+    s.style.left=(Math.random()*100)+'vw';s.style.animationDelay=(Math.random()*.8)+'s';s.style.fontSize=(1+Math.random()*1.2)+'rem';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3300);
+  }
+}
+
+let toastTimer=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},2800);}
+
+/* ---------- Vergleichsfunktionen ---------- */
+const stripAcc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe');
+const normPlain=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const normFr=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*\((f|m)\)/g,'').replace(/[.!?]+\s*$/,'').replace(/\s*[;,\/]\s*/g,'/').replace(/\s+/g,' ').trim();
+const DE_STOP=new Set(['der','die','das','den','dem','des','ein','eine','einen','einem','einer','sich','jdn','jdm','jemanden','jemandem','jemand','etwas','etw']);
+const normDe=s=>{
+  s=s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+     .replace(/\s*[;,\/]\s*/g,' / ').replace(/[.!?()]/g,' ');
+  return s.split(/\s+/).filter(t=>t&&!DE_STOP.has(t)).join(' ');
+};
+function cmp(v,acc,norm){
+  const n=norm(v); if(!n) return 'no';
+  const A=acc.map(norm);
+  if(A.includes(n)) return 'ok';
+  const m=stripAcc(n);
+  if(A.some(a=>stripAcc(a)===m)) return 'accent';
+  return 'no';
+}
+
+/* ---------- Level, Abzeichen ---------- */
+const LEVELS=[
+  {min:0,name:'Débutant(e)',icon:'🌱'},
+  {min:100,name:'Camarade',icon:'🤝'},
+  {min:250,name:'Copain / Copine',icon:'😊'},
+  {min:450,name:'Ami(e)',icon:'💙'},
+  {min:700,name:'Meilleur(e) ami(e)',icon:'🏅'},
+  {min:1000,name:'Ami(e) pour la vie',icon:'🏆'}
+];
+function updateHud(){
+  let k=0;for(let i=0;i<LEVELS.length;i++) if(S.xp>=LEVELS[i].min) k=i;
+  const cur=LEVELS[k],nxt=LEVELS[k+1];
+  $('#xp').textContent=S.xp;$('#lvName').textContent=cur.name;$('#lvIcon').textContent=cur.icon;
+  $('#xpBar').style.width=(nxt?Math.min(100,(S.xp-cur.min)/(nxt.min-cur.min)*100):100)+'%';
+  rollDay();
+  const t=dstr(new Date()),y=dstr(new Date(Date.now()-864e5));
+  const ds=(S.lastGoalDay===t||S.lastGoalDay===y)?(S.dayStreak||0):0;
+  $('#dayStreak').textContent='🔥 '+ds+(ds===1?' Tag':' Tage')+' in Folge';
+  $('#goalTxt').textContent='🎯 '+Math.min(S.dayXp,GOAL)+'/'+GOAL+' XP heute';
+}
+const BADGES=[
+  {id:'start',icon:'🌟',name:'Premier pas',desc:'Erste Aufgabe richtig gelöst',ok:()=>S.xp>0},
+  {id:'imp',icon:'⏪',name:'Imparfait-Profi',desc:'Alle 3 Imparfait-Level mit mindestens 80 %',ok:()=>['imp1','imp2','imp3'].every(k=>(S.best[k]||0)>=80)},
+  {id:'adv',icon:'🔤',name:'As des adverbes',desc:'Alle 3 Adverb-Level mit mindestens 80 %',ok:()=>['adv1','adv2','adv3'].every(k=>(S.best[k]||0)>=80)},
+  {id:'voc',icon:'🗂️',name:'Vocab-Champion',desc:'Alle 21 Vokabeln (Deutsch → Französisch) richtig getippt',ok:()=>VOCAB.every((v,i)=>S.solved['vt-de2fr-'+i])},
+  {id:'streak',icon:'🔥',name:'Série de feu',desc:'8 richtige Antworten in Folge',ok:()=>(S.bestStreak||0)>=8},
+  {id:'boss',icon:'👑',name:'Boss vaincu',desc:'Boss-Level mit mindestens 80 %',ok:()=>(S.best.boss||0)>=80},
+  {id:'perfect',icon:'💯',name:'Sans faute',desc:'Ein Level mit 100 %',ok:()=>Object.values(S.best).some(v=>v>=100)},
+  {id:'irr',icon:'🧩',name:'Maître des verbes',desc:'Alle 5 Verben-Level mit mindestens 80 %',ok:()=>['irr1','irr2','irr3','irr4','irr5'].every(k=>(S.best[k]||0)>=80)},
+  {id:'goal',icon:'🎯',name:'Objectif atteint',desc:'Das Tagesziel (30 XP) erreicht',ok:()=>!!S.lastGoalDay},
+  {id:'days3',icon:'📅',name:'Série de 3 jours',desc:'Das Tagesziel an 3 Tagen hintereinander erreicht',ok:()=>(S.dayStreak||0)>=3}
+];
+function checkBadges(){
+  BADGES.forEach(b=>{ if(!S.badges[b.id]&&b.ok()){S.badges[b.id]=1;toast('🏅 Neues Abzeichen: '+b.name);} });
+  store.set(S);drawBadges();
+}
+function drawBadges(){
+  $('#badges').innerHTML=BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'got':''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><div class="hint">${esc(b.desc)}</div></div>`).join('');
+}
+
+/* ---------- Vokabeln ---------- */
+const VOCAB=[
+ {fr:"l'amitié (f)",emoji:'🤝',de:'die Freundschaft',accFr:["l'amitié","l'amitié (f)"],accDe:['Freundschaft']},
+ {fr:'un ami / une amie',emoji:'🧑‍🤝‍🧑',de:'ein Freund / eine Freundin',pair:true,accFr:['un ami/une amie','une amie/un ami'],accDe:['Freund/Freundin','Freundin/Freund','Freund','Freundin']},
+ {fr:'adorer qn',emoji:'❤️❤️',de:'jdn. lieben / sehr mögen',accFr:['adorer qn',"adorer quelqu'un"],accDe:['lieben','sehr mögen','sehr gern mögen','mögen','vergöttern','verehren','sehr gern haben']},
+ {fr:'détester qn',emoji:'💢',de:'jdn. hassen / nicht ausstehen können',accFr:['détester qn',"détester quelqu'un"],accDe:['hassen','nicht ausstehen können','verabscheuen','nicht leiden können','nicht mögen']},
+ {fr:'faire les activités ensemble',emoji:'🎲',de:'Aktivitäten zusammen machen',accFr:['faire les activités ensemble','faire des activités ensemble'],accDe:['Aktivitäten zusammen machen','Aktivitäten gemeinsam machen','gemeinsam Aktivitäten machen','zusammen Aktivitäten machen','gemeinsame Aktivitäten machen']},
+ {fr:'passer du temps avec ses amis',emoji:'⏳',de:'Zeit mit seinen Freunden verbringen',accFr:['passer du temps avec ses amis'],accDe:['Zeit mit seinen Freunden verbringen','Zeit mit Freunden verbringen','Zeit mit den Freunden verbringen','mit seinen Freunden Zeit verbringen']},
+ {fr:'une relation bonne / mauvaise',emoji:'🔗',de:'eine gute / schlechte Beziehung',accFr:['une relation bonne/mauvaise','une relation bonne/une relation mauvaise'],accDe:['gute/schlechte Beziehung','Beziehung','gute Beziehung','schlechte Beziehung']},
+ {fr:'la confiance',emoji:'🔐',de:'das Vertrauen',accFr:['la confiance'],accDe:['Vertrauen']},
+ {fr:'raconter des choses secrètes',emoji:'🤫',de:'Geheimnisse erzählen',accFr:['raconter des choses secrètes'],accDe:['Geheimnisse erzählen','geheime Dinge erzählen','geheime Sachen erzählen','Geheimnisse anvertrauen']},
+ {fr:'tomber amoureux / amoureuse',emoji:'💘',de:'sich verlieben',pair:true,accFr:['tomber amoureux/amoureuse','tomber amoureuse/amoureux','tomber amoureux/tomber amoureuse','tomber amoureuse/tomber amoureux'],accDe:['verlieben']},
+ {fr:'avoir une dispute avec qn',emoji:'⚡',de:'Streit mit jdm. haben / sich mit jdm. streiten',accFr:['avoir une dispute avec qn',"avoir une dispute avec quelqu'un"],accDe:['Streit haben','Streit mit jdm. haben','streiten','mit jdm. streiten','Streit mit jemandem haben']},
+ {fr:'le journal intime',emoji:'📓',de:'das Tagebuch',accFr:['le journal intime'],accDe:['Tagebuch']},
+ {fr:'les sentiments (m)',emoji:'💭',de:'die Gefühle',accFr:['les sentiments','les sentiments (m)'],accDe:['Gefühle','Gefühl','Empfindungen']},
+ {fr:'heureux / heureuse',emoji:'😊',de:'glücklich',pair:true,accFr:['heureux/heureuse','heureuse/heureux'],accDe:['glücklich','froh']},
+ {fr:'malheureux / malheureuse',emoji:'😞',de:'unglücklich',pair:true,accFr:['malheureux/malheureuse','malheureuse/malheureux'],accDe:['unglücklich']},
+ {fr:'triste',emoji:'😢',de:'traurig',accFr:['triste'],accDe:['traurig']},
+ {fr:'en colère',emoji:'😠',de:'wütend / zornig',accFr:['en colère'],accDe:['wütend','zornig','verärgert','sauer','böse']},
+ {fr:'ressentir qc',emoji:'🫀',de:'etwas empfinden / spüren',accFr:['ressentir qc','ressentir quelque chose'],accDe:['empfinden','spüren','fühlen','etwas empfinden','etwas spüren','etwas fühlen']},
+ {fr:'Je ressens de la colère.',emoji:'😡',de:'Ich empfinde Wut.',accFr:['je ressens de la colère'],accDe:['Ich empfinde Wut','Ich spüre Wut','Ich fühle Wut','Ich empfinde Zorn','Ich spüre Zorn','Ich fühle Zorn','Ich empfinde Ärger','Ich spüre Ärger']},
+ {fr:'la douleur',emoji:'🤕',de:'der Schmerz',accFr:['la douleur'],accDe:['Schmerz','Schmerzen','Leid']},
+ {fr:'exprimer ses sentiments',emoji:'🗣️',de:'seine Gefühle ausdrücken',accFr:['exprimer ses sentiments'],accDe:['seine Gefühle ausdrücken','Gefühle ausdrücken','seine Gefühle äußern','Gefühle äußern']}
+];
+
+/* ---------- Aufgaben: Imparfait ---------- */
+const mc=(id,q,options,expl)=>({type:'mc',id,q,options,correct:0,expl});
+const IMP1=[
+ mc('imp1-0','Imparfait von „nous (parler)“?',['nous parlions','nous parlons','nous parlaient','nous parliez'],'nous parlons → parl- + -ions'),
+ mc('imp1-1','Imparfait von „elles (être)“?',['elles étaient','elles étions','elles étiez','elles étais'],'être: Stamm ét- + -aient'),
+ mc('imp1-2','Imparfait von „tu (finir)“?',['tu finissais','tu finisais','tu finissait','tu finissions'],'nous finissons → finiss- + -ais'),
+ mc('imp1-3','Imparfait von „vous (avoir)“?',['vous aviez','vous avions','vous avez','vous avaient'],'nous avons → av- + -iez'),
+ mc('imp1-4','Imparfait von „je (voir)“?',['je voyais','je voiais','je voyait','je voyons'],'nous voyons → voy- + -ais'),
+ mc('imp1-5','Imparfait von „ils (dire)“?',['ils disaient','ils disions','ils disait','ils disent'],'nous disons → dis- + -aient'),
+ mc('imp1-6','Welcher Stamm gehört zum Imparfait von „faire“?',['fais-','fai-','fer-','f-'],'nous faisons → fais-'),
+ mc('imp1-7','Imparfait von „nous (manger)“?',['nous mangions','nous mangeions','nous mangons','nous mangaient'],'Bei -ger fällt das e vor i weg.'),
+ mc('imp1-8','Welches Signalwort passt zum Imparfait?',['tous les jours','hier','soudain','tout à coup'],'Gewohnheiten und Wiederholungen stehen im Imparfait. „soudain“ und „tout à coup“ passen zu einem einmaligen Ereignis.')
+];
+const IMP2=[
+ {text:"Quand j'étais petit, mon meilleur ami et moi, nous ___ (jouer) tous les jours ensemble.",answers:['jouions'],expl:'nous jouons → jou- + -ions'},
+ {text:'Léa ___ (être) toujours de bonne humeur.',answers:['était'],expl:'être: ét- + -ait'},
+ {text:"Tu ___ (avoir) un journal intime à l'école primaire ?",answers:['avais'],expl:'nous avons → av- + -ais'},
+ {text:'Ils ___ (raconter) des choses secrètes à leur amie.',answers:['racontaient'],expl:'racont- + -aient'},
+ {text:'Nous ___ (finir) toujours les devoirs ensemble.',answers:['finissions'],expl:'nous finissons → finiss- + -ions'},
+ {text:'Vous ___ (faire) souvent des activités ensemble.',answers:['faisiez'],expl:'nous faisons → fais- + -iez'},
+ {text:'Je ___ (manger) chaque midi avec Sarah.',answers:['mangeais'],expl:'-ger: Das e bleibt vor a.'},
+ {text:'Nous ___ (commencer) toujours par un jeu.',answers:['commencions'],expl:'-cer: Vor i steht kein ç.'},
+ {text:"Elles ___ (aller) au parc après l'école.",answers:['allaient'],expl:'nous allons → all- + -aient'},
+ {text:'On ___ (être) très heureux ensemble.',answers:['était'],expl:'on = 3. Person Singular → -ait'},
+ {text:'Paul ___ (prendre) le bus avec son ami chaque matin.',answers:['prenait'],expl:'nous prenons → pren- + -ait'},
+ {text:"J'___ (adorer) passer du temps avec mes amis.",answers:['adorais'],expl:'adorer: ador- + -ais'}
+].map((q,k)=>Object.assign({type:'gap',id:'imp2-'+k},q));
+const IMP3=[
+ ['Il était triste.','Il étais triste.','Il étaient triste.','Il étiez triste.','Zu il gehört -ait.'],
+ ['Vous parliez de vos sentiments.','Vous parlions de vos sentiments.','Vous parlaient de vos sentiments.','Vous parlez de vos sentiments hier.','Zu vous gehört -iez.'],
+ ['Elles allaient souvent ensemble au cinéma.','Elles alliaient souvent ensemble au cinéma.','Elles allent souvent ensemble au cinéma.','Elles allions souvent ensemble au cinéma.','Stamm all- + -aient.'],
+ ['Je commençais à ressentir de la colère.','Je commenceais à ressentir de la colère.','Je commencais à ressentir de la colère.','Je commençait à ressentir de la colère.','Vor a braucht -cer ein ç, und zu je gehört -ais.'],
+ ['Tu avais un journal intime.','Tu avait un journal intime.','Tu avaient un journal intime.','Tu aviez un journal intime.','Zu tu gehört -ais.'],
+ ['Mes amis et moi, nous passions du temps ensemble.','Mes amis et moi, nous passiez du temps ensemble.','Mes amis et moi, nous passaient du temps ensemble.','Mes amis et moi, nous passais du temps ensemble.','Zu nous gehört -ions.']
+].map((a,k)=>mc('imp3-'+k,'Welcher Satz ist richtig?',a.slice(0,4),a[4]));
+
+/* ---------- Aufgaben: Adverbes ---------- */
+const ADV1=[
+ ['heureux','heureusement','weibliche Form heureuse + -ment'],
+ ['triste','tristement','triste endet schon auf -e: + -ment'],
+ ['lent','lentement','weibliche Form lente + -ment'],
+ ['doux','doucement','weibliche Form douce + -ment'],
+ ['sérieux','sérieusement','weibliche Form sérieuse + -ment'],
+ ['vrai','vraiment','endet auf Vokal: männliche Form + -ment'],
+ ['poli','poliment','endet auf Vokal: männliche Form + -ment'],
+ ['constant','constamment','-ant → -amment'],
+ ['évident','évidemment','-ent → -emment'],
+ ['franc','franchement','weibliche Form franche + -ment'],
+ ['mauvais','mal','unregelmäßig'],
+ ['bon','bien','unregelmäßig']
+].map((a,k)=>({type:'gap',id:'adv1-'+k,text:'Bilde das Adverb: '+a[0]+' → ___',answers:[a[1]],expl:a[2]}));
+const ADV2=[
+ ['Léa écoute ___ (attentif) son amie.','attentivement','attentive + -ment'],
+ ['Ils se disputent ___ (rare).','rarement','rare + -ment'],
+ ['Il joue ___ (bon) au foot.','bien','bon → bien'],
+ ["___ (heureux), Paul a beaucoup d'amis.",'Heureusement','heureuse + -ment (Satzadverb am Anfang)'],
+ ['Elle répond ___ (poli) à la prof.','poliment','poli + -ment'],
+ ['Tu parles trop ___ (rapide).','rapidement','rapide + -ment'],
+ ["Il dort ___ (mauvais) parce qu'il est triste.",'mal','mauvais → mal'],
+ ['Nous parlons ___ (franc) de nos sentiments.','franchement','franche + -ment']
+].map((a,k)=>({type:'gap',id:'adv2-'+k,text:a[0],answers:[a[1]],expl:a[2]}));
+const ADV3=[
+ {chips:['Léa','aime','beaucoup','son amie.'],answers:['Léa aime beaucoup son amie.']},
+ {chips:['Ils','ont','toujours','passé','du temps','ensemble.'],answers:['Ils ont toujours passé du temps ensemble.']},
+ {chips:['Elle','a','bien','exprimé','ses sentiments.'],answers:['Elle a bien exprimé ses sentiments.']},
+ {chips:['Nous','parlons','souvent','de','nos secrets.'],answers:['Nous parlons souvent de nos secrets.']},
+ {chips:['Malheureusement,','Paul','a','une','dispute','avec','Max.'],answers:['Malheureusement, Paul a une dispute avec Max.']}
+].map((q,k)=>Object.assign({type:'order',id:'adv3-'+k},q));
+
+/* ---------- Boss ---------- */
+function bossQs(){
+  return [{type:'story',id:'boss',
+    text:"Quand j'(avoir) %% huit ans, Clara et moi, nous (être) %% inséparables. Nous (passer) %% chaque jour du temps ensemble. Clara (parler) %% toujours (doux) %% et elle (écouter) %% (attentif) %% mes secrets. Nous (avoir) %% confiance l'une en l'autre.",
+    answers:['avais','étions','passions','parlait','doucement','écoutait','attentivement','avions'],
+    note:'Setze die Verben ins Imparfait und die Adjektive in Klammern als Adverb ein.'}];
+}
+
+/* ---------- Quiz-Engine ---------- */
+const ACC=['é','è','ê','à','â','ç','î','ï','ô','û','ù','œ'];
+const accentBar=()=>'<div class="accs no-print" aria-label="Sonderzeichen">'+ACC.map(c=>`<button type="button" class="acc" data-ch="${c}">${c}</button>`).join('')+'</div>';
+
+function runQuiz(host,cfg){
+  const qs=cfg.build();
+  let idx=0,got=0,done=0,streak=0,runBest=0,lastIn=null;
+  const total=qs.reduce((a,q)=>a+(q.type==='story'?q.answers.length:1),0);
+  let lastGain=0;
+  const award=(id,xp)=>{if(!S.solved[id]){S.solved[id]=1;const bonus=streak>=6?10:streak>=3?5:0;lastGain+=xp+bonus;addXp(xp+bonus);}};
+  const mark=(ok,id,xp)=>{
+    done++;
+    if(ok){got++;streak++;runBest=Math.max(runBest,streak);if(streak>(S.bestStreak||0))S.bestStreak=streak;award(id,xp);}
+    else streak=0;
+    store.set(S);updateHud();
+  };
+  function frame(){
+    host.innerHTML=`<div class="card"><div class="qhead"><b>${esc(cfg.title)}</b><span>Aufgabe ${idx+1} / ${qs.length}</span><span class="combo">${streak>=2?'🔥 Combo ×'+streak:''}</span><button class="btn ghost" id="quit" type="button">✖ Beenden</button></div><div class="bar"><i style="width:${idx/qs.length*100}%"></i></div><div class="qbody"></div><div class="fb" aria-live="polite"></div><div class="qfoot"></div></div>`;
+    $('#quit',host).onclick=()=>{checkBadges();cfg.onExit();};
+    return {body:$('.qbody',host),fb:$('.fb',host),foot:$('.qfoot',host)};
+  }
+  function bindInputs(){
+    const ins=$$('input.gap',host);
+    ins.forEach(i=>i.addEventListener('focus',()=>{lastIn=i;}));
+    lastIn=ins[0]||null;
+    $$('.acc',host).forEach(b=>{
+      b.addEventListener('mousedown',e=>e.preventDefault());
+      b.addEventListener('click',()=>{
+        const i=lastIn||ins[0]; if(!i||i.disabled) return;
+        const s=i.selectionStart==null?i.value.length:i.selectionStart;
+        const e2=i.selectionEnd==null?s:i.selectionEnd;
+        i.value=i.value.slice(0,s)+b.dataset.ch+i.value.slice(e2);
+        i.focus();i.setSelectionRange(s+1,s+1);
+      });
+    });
+    if(ins[0]) ins[0].focus();
+  }
+  function feedback(F,ok,html){
+    const last=idx===qs.length-1;
+    F.fb.className='fb '+(ok?'ok':'no');
+    F.fb.innerHTML=(ok?'✅ ':'❌ ')+html+(lastGain?'<br><span class="gain">+'+lastGain+' XP'+(streak>=3?' (inkl. Combo-Bonus)':'')+'</span>':'');
+    F.foot.innerHTML=`<button class="btn" id="nx" type="button">${last?'Ergebnis ansehen':'Weiter →'}</button>`;
+    const b=$('#nx',host);b.onclick=()=>{idx++;next();};b.focus();
+  }
+  const solText=(ok,r,sol,expl)=>(ok?'Richtig!':(r==='accent'?'Fast! Achte auf die Akzente: ':'Richtig wäre: ')+'<b>'+esc(sol)+'</b>')+(expl?'<br><small>'+esc(expl)+'</small>':'');
+
+  function qGap(F,q){
+    const parts=q.text.split('___');
+    F.body.innerHTML=`<p class="prompt">${esc(parts[0])}<input class="gap" size="${Math.max(7,q.answers[0].length+2)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">${esc(parts[1]||'')}</p>${accentBar()}`;
+    F.foot.innerHTML='<button class="btn" id="ck" type="button">Prüfen</button>';
+    bindInputs();
+    const inp=$('input.gap',host);
+    const go=()=>{
+      if(!inp.value.trim()){inp.focus();return;}
+      const r=cmp(inp.value,q.answers,normPlain);inp.disabled=true;inp.classList.add(r==='ok'?'ok':'no');
+      mark(r==='ok',q.id,q.xp||10);
+      feedback(F,r==='ok',solText(r==='ok',r,q.answers[0],q.expl));
+    };
+    $('#ck',host).onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
+  }
+  function qMC(F,q){
+    const opts=shuffle(q.options.map((t,k)=>({t,ok:k===q.correct})));
+    F.body.innerHTML=`<p class="prompt">${esc(q.q)}</p><div class="opts">${opts.map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`;
+    $$('.opt',host).forEach(b=>b.onclick=()=>{
+      const o=opts[+b.dataset.k];
+      $$('.opt',host).forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('ok');});
+      if(!o.ok)b.classList.add('no');
+      mark(o.ok,q.id,q.xp||10);
+      feedback(F,o.ok,solText(o.ok,'no',q.options[q.correct],q.expl));
+    });
+  }
+  function qOrder(F,q){
+    let pool=shuffle(q.chips.map((t,k)=>({t,k}))),picked=[];
+    const draw=()=>{
+      F.body.innerHTML=`<p class="prompt">Bringe die Wörter in die richtige Reihenfolge:</p><div class="slot">${picked.map(c=>`<button type="button" class="chip pk" data-k="${c.k}">${esc(c.t)}</button>`).join('')||'<span class="hint">Tippe die Wörter nacheinander an …</span>'}</div><div class="pool">${pool.map(c=>`<button type="button" class="chip" data-k="${c.k}">${esc(c.t)}</button>`).join('')}</div>`;
+      $$('.pool .chip',host).forEach(b=>b.onclick=()=>{const c=pool.find(x=>x.k==b.dataset.k);pool=pool.filter(x=>x!==c);picked.push(c);draw();});
+      $$('.slot .chip',host).forEach(b=>b.onclick=()=>{const c=picked.find(x=>x.k==b.dataset.k);picked=picked.filter(x=>x!==c);pool.push(c);draw();});
+    };
+    draw();
+    F.foot.innerHTML='<button class="btn" id="ck" type="button">Prüfen</button><button class="btn ghost" id="rs" type="button">↺ Neu</button>';
+    $('#rs',host).onclick=()=>{pool=shuffle(q.chips.map((t,k)=>({t,k})));picked=[];draw();};
+    $('#ck',host).onclick=()=>{
+      if(pool.length){toast('Bitte erst alle Wörter verwenden.');return;}
+      const sentence=picked.map(c=>c.t).join(' ');
+      const r=cmp(sentence,q.answers,normPlain);
+      $$('.chip',host).forEach(c=>c.disabled=true);
+      mark(r==='ok',q.id,q.xp||10);
+      feedback(F,r==='ok',solText(r==='ok','no',q.answers[0],q.expl));
+    };
+  }
+  function qStory(F,q){
+    const segs=q.text.split('%%');let html='';
+    segs.forEach((s,k)=>{html+=esc(s);if(k<q.answers.length)html+=`<input class="gap" data-k="${k}" size="${q.answers[k].length+2}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${k+1}">`;});
+    F.body.innerHTML=`<p class="hint">${esc(q.note||'')}</p><p class="prompt story">${html}</p>${accentBar()}`;
+    F.foot.innerHTML='<button class="btn" id="ck" type="button">Alle prüfen</button>';
+    bindInputs();
+    $('#ck',host).onclick=()=>{
+      const ins=$$('input.gap',host);let okN=0;const wrong=[];
+      ins.forEach((inp,k)=>{
+        const r=cmp(inp.value,[q.answers[k]],normPlain);inp.disabled=true;inp.classList.add(r==='ok'?'ok':'no');
+        if(r==='ok')okN++;else wrong.push(`${k+1}: <b>${esc(q.answers[k])}</b>${r==='accent'?' (Akzente!)':''}`);
+        mark(r==='ok',q.id+'-'+k,10);
+      });
+      const all=okN===ins.length;
+      feedback(F,all,all?'Alle Lücken richtig!':`${okN} von ${ins.length} Lücken richtig.<br><small>Lösungen: ${wrong.join(' · ')}</small>`);
+    };
+  }
+  function qVType(F,q){
+    const v=q.v,de2fr=q.dir==='de2fr';
+    const prompt=de2fr?`<span class="em">${v.emoji}</span> ${esc(v.de)}${v.pair?' <small>(beide Formen)</small>':''}`:`<span class="em">${v.emoji}</span> <b>${esc(v.fr)}</b>`;
+    F.body.innerHTML=`<p class="prompt">${prompt}</p><input class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">${de2fr?accentBar():''}`;
+    F.foot.innerHTML='<button class="btn" id="ck" type="button">Prüfen</button>';
+    bindInputs();
+    const inp=$('input.gap',host);
+    const go=()=>{
+      if(!inp.value.trim()){inp.focus();return;}
+      const r=de2fr?cmp(inp.value,v.accFr,normFr):cmp(inp.value,v.accDe,normDe);
+      inp.disabled=true;inp.classList.add(r==='ok'?'ok':'no');
+      mark(r==='ok',q.id,10);
+      feedback(F,r==='ok',solText(r==='ok',r,de2fr?v.fr:v.de,''));
+    };
+    $('#ck',host).onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
+  }
+  function next(){
+    if(idx>=qs.length){finish();return;}
+    lastGain=0;
+    const q=qs[idx],F=frame();
+    ({gap:qGap,mc:qMC,order:qOrder,story:qStory,vtype:qVType})[q.type](F,q);
+  }
+  function finish(){
+    const pct=Math.round(got/total*100);
+    if(cfg.id) S.best[cfg.id]=Math.max(S.best[cfg.id]||0,pct);
+    store.set(S);updateHud();checkBadges();
+    const stars=pct>=100?'⭐⭐⭐':pct>=80?'⭐⭐☆':pct>=60?'⭐☆☆':'☆☆☆';
+    host.innerHTML=`<div class="card result"><h3>${pct>=80?'🎉 Bravo !':pct>=60?'👍 Pas mal !':'💪 Courage !'}</h3><p class="big">${got} / ${total} richtig · ${pct} %</p><p class="stars">${stars}</p><p>XP gesamt: <b>${S.xp}</b> · Beste Serie in dieser Runde: ${runBest}</p><div class="row" style="justify-content:center"><button class="btn" id="again" type="button">🔁 Nochmal</button><button class="btn alt" id="back" type="button">← Zurück</button></div></div>`;
+    if(pct>=80)confetti();
+    $('#again',host).onclick=()=>runQuiz(host,cfg);
+    $('#back',host).onclick=cfg.onExit;
+  }
+  window.scrollTo({top:0});
+  next();
+}
+
+/* ---------- Karteikarten ---------- */
+function runFlash(host,onExit){
+  let queue=shuffle(VOCAB.map((_,i)=>i)),known=0,flipped=false;const total=queue.length;
+  function draw(){
+    if(!queue.length){
+      S.xp=S.xp; store.set(S);updateHud();checkBadges();
+      host.innerHTML=`<div class="card result"><h3>🎉 Alle Karten gewusst !</h3><p class="big">${total} / ${total}</p><div class="row" style="justify-content:center"><button class="btn" id="again" type="button">🔁 Nochmal</button><button class="btn alt" id="back" type="button">← Zurück</button></div></div>`;
+      $('#again',host).onclick=()=>runFlash(host,onExit);$('#back',host).onclick=onExit;return;
+    }
+    const v=VOCAB[queue[0]];
+    host.innerHTML=`<div class="card"><div class="qhead"><b>🃏 Karteikarten</b><span>Gewusst: ${known} / ${total}</span><button class="btn ghost" id="quit" type="button">✖ Beenden</button></div><div class="bar"><i style="width:${known/total*100}%"></i></div>
+      <button type="button" class="fcard ${flipped?'back':''}" id="fc"><span class="em">${v.emoji}</span><span>${esc(flipped?v.de:v.fr)}</span><small>${flipped?'Deutsch':'Tippe zum Umdrehen'}</small></button>
+      <div class="qfoot">${flipped?'<button class="btn" id="yes" type="button">✅ Gewusst</button><button class="btn alt" id="no" type="button">🔁 Noch üben</button>':''}</div></div>`;
+    $('#quit',host).onclick=()=>{checkBadges();onExit();};
+    $('#fc',host).onclick=()=>{flipped=!flipped;draw();};
+    if(flipped){
+      $('#yes',host).onclick=()=>{const i=queue.shift();known++;if(!S.solved['fl-'+i]){S.solved['fl-'+i]=1;addXp(5);}store.set(S);updateHud();flipped=false;draw();};
+      $('#no',host).onclick=()=>{queue.push(queue.shift());flipped=false;draw();};
+    }
+  }
+  window.scrollTo({top:0});draw();
+}
+
+/* ---------- Level-Listen ---------- */
+function mountLevels(secId,levels,wrapSel){
+  const sec=$('#'+secId),list=$('.levels',sec),host=$('.quizhost',sec);
+  const wrap=wrapSel?$(wrapSel):null;
+  function draw(){
+    host.hidden=true;host.innerHTML='';list.hidden=false;if(wrap)wrap.hidden=false;
+    list.innerHTML=levels.map((L,k)=>{
+      const b=S.best[L.id]||0,st=b>=100?'⭐⭐⭐':b>=80?'⭐⭐☆':b>=60?'⭐☆☆':'☆☆☆';
+      return `<div class="card lvl"><div class="row"><span class="ic">${L.icon}</span><div><h3 style="margin:0">${esc(L.title)}</h3><div class="hint">${esc(L.desc)}</div></div></div><div class="row"><span class="st" title="Bestes Ergebnis: ${b} %">${st}</span><button class="btn" type="button" data-k="${k}">${b?'Nochmal':'Start'}</button></div></div>`;
+    }).join('');
+    $$('button[data-k]',list).forEach(btn=>btn.onclick=()=>start(+btn.dataset.k));
+    updateHud();
+  }
+  function start(k){
+    const L=levels[k];list.hidden=true;host.hidden=false;if(wrap)wrap.hidden=true;
+    runQuiz(host,{id:L.id,title:L.title,build:L.build,onExit:draw});
+  }
+  draw();return draw;
+}
+const prep=a=>shuffle(a);
+const drawImp=mountLevels('sec-imp',[
+  {id:'imp1',icon:'🎯',title:'Niveau 1 – Formen erkennen',desc:'Multiple Choice · 9 Fragen',build:()=>prep(IMP1)},
+  {id:'imp2',icon:'✍️',title:'Niveau 2 – Lücken füllen',desc:'Verb ins Imparfait setzen · 12 Sätze',build:()=>prep(IMP2)},
+  {id:'imp3',icon:'🕵️',title:'Niveau 3 – Fehlerjagd',desc:'Welcher Satz ist richtig? · 6 Fragen',build:()=>prep(IMP3)}
+]);
+const drawAdv=mountLevels('sec-adv',[
+  {id:'adv1',icon:'🛠️',title:'Niveau 1 – Adverb bilden',desc:'Vom Adjektiv zum Adverb · 12 Wörter',build:()=>prep(ADV1)},
+  {id:'adv2',icon:'✍️',title:'Niveau 2 – Lücken im Satz',desc:'Adverb aus dem Adjektiv bilden · 8 Sätze',build:()=>prep(ADV2)},
+  {id:'adv3',icon:'🧩',title:'Niveau 3 – Wortstellung',desc:'Wörter in die richtige Reihenfolge bringen · 5 Sätze',build:()=>prep(ADV3)}
+]);
+const drawBoss=mountLevels('sec-trophy',[
+  {id:'boss',icon:'👑',title:'Boss : Clara et moi',desc:'Imparfait und Adverbien in einer Geschichte · 8 Lücken',build:bossQs}
+]);
+
+/* ---------- Unregelmäßige Verben ---------- */
+const PERS=['je','tu','il/elle/on','nous','vous','ils/elles'];
+const END=['ais','ais','ait','ions','iez','aient'];
+const VERBS=[
+ {inf:'être',de:'sein',pr:['suis','es','est','sommes','êtes','sont'],pp:'été',st:'ét',s:['Je ___ (être) heureux avec toi.','suis']},
+ {inf:'avoir',de:'haben',pr:['ai','as','a','avons','avez','ont'],pp:'eu',st:'av',s:['Ils ___ (avoir) une dispute.','ont']},
+ {inf:'faire',de:'machen, tun',pr:['fais','fais','fait','faisons','faites','font'],pp:'fait',st:'fais',s:['Mes amis et moi, nous ___ (faire) des activités ensemble.','faisons']},
+ {inf:'vivre',de:'leben',pr:['vis','vis','vit','vivons','vivez','vivent'],pp:'vécu',st:'viv',s:['Mon ami ___ (vivre) à Paris.','vit']},
+ {inf:'croire',de:'glauben',pr:['crois','crois','croit','croyons','croyez','croient'],pp:'cru',st:'croy',s:["Ils ___ (croire) à l'amitié.",'croient']},
+ {inf:'aller',de:'gehen, fahren',pr:['vais','vas','va','allons','allez','vont'],pp:'allé',aux:'être',st:'all',s:['Elles ___ (aller) au cinéma ensemble.','vont']},
+ {inf:'boire',de:'trinken',pr:['bois','bois','boit','buvons','buvez','boivent'],pp:'bu',st:'buv',s:['Ils ___ (boire) du chocolat chaud ensemble.','boivent']},
+ {inf:'connaître',de:'kennen',pr:['connais','connais','connaît','connaissons','connaissez','connaissent'],pp:'connu',st:'connaiss',s:['Tu ___ (connaître) bien Clara ?','connais']},
+ {inf:'devoir',de:'müssen, sollen',pr:['dois','dois','doit','devons','devez','doivent'],pp:'dû',st:'dev',s:['On ___ (devoir) avoir confiance en ses amis.','doit']},
+ {inf:'dire',de:'sagen',pr:['dis','dis','dit','disons','dites','disent'],pp:'dit',st:'dis',s:['Vous ___ (dire) toujours la vérité.','dites']},
+ {inf:'écrire',de:'schreiben',pr:['écris','écris','écrit','écrivons','écrivez','écrivent'],pp:'écrit',st:'écriv',s:['Vous ___ (écrire) un journal intime ?','écrivez']},
+ {inf:'lire',de:'lesen',pr:['lis','lis','lit','lisons','lisez','lisent'],pp:'lu',st:'lis',s:['Léa ___ (lire) son journal intime.','lit']},
+ {inf:'mettre',de:'setzen, stellen, legen, anziehen',pr:['mets','mets','met','mettons','mettez','mettent'],pp:'mis',st:'mett',s:['Elle ___ (mettre) son journal dans son sac.','met']},
+ {inf:'ouvrir',de:'öffnen',pr:['ouvre','ouvres','ouvre','ouvrons','ouvrez','ouvrent'],pp:'ouvert',st:'ouvr',s:['Tu ___ (ouvrir) la porte à ton ami.','ouvres']},
+ {inf:'pouvoir',de:'können',pr:['peux','peux','peut','pouvons','pouvez','peuvent'],pp:'pu',st:'pouv',s:['Tu ___ (pouvoir) me raconter tes secrets.','peux']},
+ {inf:'vouloir',de:'wollen',pr:['veux','veux','veut','voulons','voulez','veulent'],pp:'voulu',st:'voul',s:['Elle ___ (vouloir) exprimer ses sentiments.','veut']},
+ {inf:'prendre',de:'nehmen',pr:['prends','prends','prend','prenons','prenez','prennent'],pp:'pris',st:'pren',s:['Nous ___ (prendre) le bus ensemble.','prenons']},
+ {inf:'savoir',de:'wissen',pr:['sais','sais','sait','savons','savez','savent'],pp:'su',st:'sav',s:['Je ___ (savoir) que tu es triste.','sais']},
+ {inf:'venir',de:'kommen',pr:['viens','viens','vient','venons','venez','viennent'],pp:'venu',aux:'être',st:'ven',s:['Léa ___ (venir) chez moi chaque semaine.','vient']},
+ {inf:'voir',de:'sehen',pr:['vois','vois','voit','voyons','voyez','voient'],pp:'vu',st:'voy',s:['Nous ___ (voir) nos amis tous les jours.','voyons']}
+];
+const impf=(v,p)=>v.st+END[p];
+const conj=v=>v.inf+' : '+v.pr.join(', ');
+function pron(p,form){
+  if(p===0) return /^[aeiouéèêâîôûh]/i.test(form)?"j'":'je ';
+  if(p===2) return shuffle(['il ','elle ','on '])[0];
+  if(p===5) return shuffle(['ils ','elles '])[0];
+  return ['','tu ','','nous ','vous ',''][p];
+}
+function gapQ(id,inf,p,form,tail){
+  const pr=pron(p,form);
+  return {type:'gap',id,text:pr+'___ ('+inf+')'+(tail||''),answers:[form,pr.trim()+(pr.endsWith("'")?'':' ')+form]};
+}
+function pickCombos(n,pfx){
+  const all=[];VERBS.forEach((v,i)=>{for(let p=0;p<6;p++)all.push([i,p]);});
+  const key=c=>pfx+c[0]+'-'+c[1];
+  return shuffle(shuffle(all).sort((a,b)=>(S.solved[key(a)]?1:0)-(S.solved[key(b)]?1:0)).slice(0,n));
+}
+const irr1=()=>shuffle(VERBS.map((_,i)=>i)).slice(0,10).map(i=>{
+  const v=VERBS[i],d=shuffle(VERBS.filter((_,k)=>k!==i)).slice(0,3).map(x=>x.de);
+  return {type:'mc',id:'iv-de-'+i,xp:5,q:'Was bedeutet „'+v.inf+'“?',options:[v.de].concat(d),correct:0};
+});
+const irr2=()=>pickCombos(10,'iv-mc-').map(([i,p])=>{
+  const v=VERBS[i],c=v.pr[p],others=Array.from(new Set(v.pr.filter(x=>x!==c)));
+  return {type:'mc',id:'iv-mc-'+i+'-'+p,q:'Présent : '+PERS[p]+' ('+v.inf+')',options:[c].concat(shuffle(others).slice(0,3)),correct:0,expl:conj(v)};
+});
+const irr3=()=>pickCombos(12,'iv-t-').map(([i,p])=>{
+  const v=VERBS[i];return Object.assign(gapQ('iv-t-'+i+'-'+p,v.inf,p,v.pr[p]),{expl:conj(v)});
+});
+const irr4=()=>shuffle(VERBS.map((_,i)=>i)).slice(0,10).map(i=>{
+  const v=VERBS[i];return {type:'gap',id:'iv-s-'+i,text:v.s[0],answers:[v.s[1]],expl:conj(v)};
+});
+const irr5=()=>shuffle(VERBS.map((_,i)=>i)).slice(0,10).map((i,k)=>{
+  const v=VERBS[i];
+  if(k%2===0){
+    return {type:'gap',id:'iv-pp-'+i,text:'Participe passé von „'+v.inf+'“ : ___',answers:[v.pp],expl:v.aux?('Mit être: je suis '+v.pp):("Mit avoir: j'ai "+v.pp)};
+  }
+  const p=Math.floor(Math.random()*6);
+  const g=gapQ('iv-ip-'+i+'-'+p,v.inf,p,impf(v,p),' à l\'imparfait');
+  g.expl='Stamm '+v.st+'- + -'+END[p];
+  return g;
+});
+const drawVerbs=mountLevels('sec-verbs',[
+  {id:'irr1',icon:'📖',title:'Niveau 1 – Bedeutungen',desc:'Was heißt das Verb? · 10 Fragen',build:irr1},
+  {id:'irr2',icon:'🎯',title:'Niveau 2 – Formen erkennen',desc:'Multiple Choice im Présent · 10 Fragen',build:irr2},
+  {id:'irr3',icon:'⌨️',title:'Niveau 3 – Présent tippen',desc:'Verb konjugieren · 12 Formen',build:irr3},
+  {id:'irr4',icon:'💬',title:'Niveau 4 – Lückensätze',desc:'Verben im Satz einsetzen · 10 Sätze',build:irr4},
+  {id:'irr5',icon:'🏁',title:'Niveau 5 – Participe passé & Imparfait',desc:'Gemischte Formen · 10 Aufgaben',build:irr5}
+],'#verbOverview');
+function drawVerbTable(){
+  const q=$('#verbQ').value.trim().toLowerCase(),hv=$('#hideVerbs').checked;
+  const cell=t=>`<td class="${hv?'veil':''}">${esc(t)}</td>`;
+  $('#verbBody').innerHTML=VERBS.filter(v=>!q||(v.inf+' '+v.de).toLowerCase().includes(q)).map(v=>
+    `<tr><td><b>${esc(v.inf)}</b><br><span class="de">${esc(v.de)}</span></td>${v.pr.map(cell).join('')}${cell(v.pp+(v.aux?' (+ être)':''))}${cell(v.st+'-')}</tr>`).join('');
+  $$('#verbBody .veil').forEach(td=>td.addEventListener('click',()=>td.classList.remove('veil')));
+}
+$('#verbQ').addEventListener('input',drawVerbTable);
+$('#hideVerbs').addEventListener('input',drawVerbTable);
+drawVerbTable();
+
+/* ---------- Vokabel-Bereich ---------- */
+(function(){
+  const sec=$('#sec-vocab'),modes=$('#vmodes'),host=$('.quizhost',sec),listWrap=$('#vocabListWrap');
+  function back(){host.hidden=true;host.innerHTML='';modes.hidden=false;listWrap.hidden=false;updateHud();}
+  function enter(){modes.hidden=true;listWrap.hidden=true;host.hidden=false;}
+  const pickDistr=(i,key,n)=>shuffle(VOCAB.map((_,k)=>k).filter(k=>k!==i)).slice(0,n).map(k=>VOCAB[k][key]);
+  function mcBuild(dir){
+    return shuffle(VOCAB.map((_,i)=>i)).slice(0,10).map(i=>{
+      const v=VOCAB[i];
+      return dir==='fr2de'
+        ?{type:'mc',id:'vm-fr2de-'+i,xp:5,q:'Was bedeutet „'+v.fr+'“?',options:[v.de].concat(pickDistr(i,'de',3)),correct:0}
+        :{type:'mc',id:'vm-de2fr-'+i,xp:5,q:'Wie heißt „'+v.de+'“ auf Französisch?',options:[v.fr].concat(pickDistr(i,'fr',3)),correct:0};
+    });
+  }
+  function typeBuild(dir){
+    const idx=shuffle(VOCAB.map((_,i)=>i)).sort((a,b)=>(S.solved['vt-'+dir+'-'+a]?1:0)-(S.solved['vt-'+dir+'-'+b]?1:0)).slice(0,7);
+    return shuffle(idx).map(i=>({type:'vtype',id:'vt-'+dir+'-'+i,dir,v:VOCAB[i]}));
+  }
+  $$('[data-vm]',modes).forEach(b=>b.onclick=()=>{
+    const m=b.dataset.vm;enter();
+    if(m==='flash') return runFlash(host,back);
+    const kind=m.split('-')[0],dir=m.split('-')[1];
+    const title=(kind==='mc'?'🎯 Multiple Choice ':'⌨️ Tippen ')+(dir==='fr2de'?'FR → DE':'DE → FR');
+    runQuiz(host,{id:null,title,build:()=>kind==='mc'?mcBuild(dir):typeBuild(dir),onExit:back});
+  });
+  function drawList(){
+    const q=$('#vq').value.trim().toLowerCase(),hf=$('#hideFr').checked,hd=$('#hideDe').checked;
+    $('#vbody').innerHTML=VOCAB.filter(v=>!q||(v.fr+' '+v.de).toLowerCase().includes(q))
+      .map(v=>`<tr><td class="${hf?'veil':''}">${esc(v.fr)}</td><td>${v.emoji}</td><td class="${hd?'veil':''}">${esc(v.de)}</td></tr>`).join('');
+    $$('#vbody .veil').forEach(td=>td.addEventListener('click',()=>td.classList.remove('veil')));
+  }
+  ['vq','hideFr','hideDe'].forEach(id=>$('#'+id).addEventListener('input',drawList));
+  drawList();
+})();
+
+/* ---------- Navigation, Drucken, Reset ---------- */
+function show(tab){
+  $$('.sec').forEach(s=>s.classList.toggle('on',s.id==='sec-'+tab));
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===tab));
+  window.scrollTo({top:0});
+  try{history.replaceState(null,'','#'+tab);}catch(e){}
+}
+$$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.tab));
+$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+function doPrint(kind){document.body.dataset.print=kind;window.print();}
+$('#printSpick').onclick=()=>doPrint('spick');
+$('#printVocab').onclick=()=>doPrint('vocab');
+$('#printVerbs').onclick=()=>doPrint('verbs');
+$('#resetAll').onclick=()=>{
+  if(!confirm('Wirklich den gesamten Fortschritt (XP, Sterne, Abzeichen) löschen?')) return;
+  store.clear();S={xp:0,solved:{},best:{},badges:{},bestStreak:0,day:'',dayXp:0,dayStreak:0,lastGoalDay:''};
+  updateHud();drawBadges();drawImp();drawAdv();drawVerbs();drawBoss();toast('Fortschritt zurückgesetzt');
+};
+updateHud();drawBadges();
+const h=(location.hash||'').slice(1);
+if(['start','spick','imp','adv','verbs','vocab','trophy'].includes(h)) show(h);
+})();
+</script>
+</body>
+</html>
