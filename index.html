@@ -413,7 +413,7 @@ const BADGES=[
   {id:'start',icon:'🌟',name:'Premier pas',desc:'Erste Aufgabe richtig gelöst',ok:()=>S.xp>0},
   {id:'imp',icon:'⏪',name:'Imparfait-Profi',desc:'Alle 3 Imparfait-Level mit mindestens 80 %',ok:()=>['imp1','imp2','imp3'].every(k=>(S.best[k]||0)>=80)},
   {id:'adv',icon:'🔤',name:'As des adverbes',desc:'Alle 3 Adverb-Level mit mindestens 80 %',ok:()=>['adv1','adv2','adv3'].every(k=>(S.best[k]||0)>=80)},
-  {id:'voc',icon:'🗂️',name:'Vocab-Champion',desc:'Alle 21 Vokabeln (Deutsch → Französisch) richtig getippt',ok:()=>VOCAB.every((v,i)=>S.solved['vt-de2fr-'+i])},
+  {id:'voc',icon:'🗂️',name:'Vocab-Champion',desc:'Alle 51 Vokabeln (Deutsch → Französisch) richtig getippt',ok:()=>VOCAB.every((v,i)=>S.solved['vt-de2fr-'+i])},
   {id:'streak',icon:'🔥',name:'Série de feu',desc:'8 richtige Antworten in Folge',ok:()=>(S.bestStreak||0)>=8},
   {id:'boss',icon:'👑',name:'Boss vaincu',desc:'Boss-Level mit mindestens 80 %',ok:()=>(S.best.boss||0)>=80},
   {id:'perfect',icon:'💯',name:'Sans faute',desc:'Ein Level mit 100 %',ok:()=>Object.values(S.best).some(v=>v>=100)},
@@ -451,7 +451,37 @@ const VOCAB=[
  {fr:'ressentir qc',emoji:'🫀',de:'etwas empfinden / spüren',accFr:['ressentir qc','ressentir quelque chose'],accDe:['empfinden','spüren','fühlen','etwas empfinden','etwas spüren','etwas fühlen']},
  {fr:'Je ressens de la colère.',emoji:'😡',de:'Ich empfinde Wut.',accFr:['je ressens de la colère'],accDe:['Ich empfinde Wut','Ich spüre Wut','Ich fühle Wut','Ich empfinde Zorn','Ich spüre Zorn','Ich fühle Zorn','Ich empfinde Ärger','Ich spüre Ärger']},
  {fr:'la douleur',emoji:'🤕',de:'der Schmerz',accFr:['la douleur'],accDe:['Schmerz','Schmerzen','Leid']},
- {fr:'exprimer ses sentiments',emoji:'🗣️',de:'seine Gefühle ausdrücken',accFr:['exprimer ses sentiments'],accDe:['seine Gefühle ausdrücken','Gefühle ausdrücken','seine Gefühle äußern','Gefühle äußern']}
+ {fr:'exprimer ses sentiments',emoji:'🗣️',de:'seine Gefühle ausdrücken',accFr:['exprimer ses sentiments'],accDe:['seine Gefühle ausdrücken','Gefühle ausdrücken','seine Gefühle äußern','Gefühle äußern']},
+ {fr:'se disputer',emoji:'🗯️',de:'sich streiten',accFr:['se disputer'],accDe:['streiten','sich streiten','sich zanken','zanken']},
+ {fr:'se réconcilier',emoji:'🕊️',de:'sich versöhnen',accFr:['se réconcilier'],accDe:['versöhnen','sich versöhnen','sich aussöhnen','aussöhnen']},
+ {fr:'fêter',emoji:'🎉',de:'feiern',accFr:['fêter'],accDe:['feiern']},
+ {fr:'rire',emoji:'😂',de:'lachen',accFr:['rire'],accDe:['lachen']},
+ {fr:'pleurer',emoji:'😭',de:'weinen',accFr:['pleurer'],accDe:['weinen']},
+ {fr:'partager',emoji:'🤲',de:'teilen',accFr:['partager'],accDe:['teilen']},
+ {fr:'se confier',emoji:'💬',de:'sich anvertrauen',accFr:['se confier'],accDe:['anvertrauen','sich anvertrauen','sich jdm. anvertrauen','sich jemandem anvertrauen']},
+ {fr:'fidèle',emoji:'🐕',de:'treu',accFr:['fidèle'],accDe:['treu','loyal']},
+ {fr:'sincère',emoji:'💎',de:'aufrichtig / ehrlich',accFr:['sincère'],accDe:['aufrichtig','ehrlich']},
+ {fr:'drôle',emoji:'🤡',de:'lustig / witzig',accFr:['drôle'],accDe:['lustig','witzig','komisch']},
+ {fr:'généreux / généreuse',emoji:'🎁',de:'großzügig',pair:true,accFr:['généreux/généreuse','généreuse/généreux'],accDe:['großzügig','grosszügig']},
+ {fr:'jaloux / jalouse',emoji:'😒',de:'eifersüchtig',pair:true,accFr:['jaloux/jalouse','jalouse/jaloux'],accDe:['eifersüchtig','neidisch']},
+ {fr:'un copain / une copine',emoji:'🧑‍🤝‍🧑',de:'ein Kumpel / eine Freundin (vertraut)',pair:true,accFr:['un copain/une copine','une copine/un copain'],accDe:['Kumpel/Freundin','Freund/Freundin','Kumpel','Freund','Freundin','Kumpel / Freundin (vertraut)']},
+ {fr:'un pote / une pote (fam.)',emoji:'🤙',de:'ein Kumpel (ugs., auch weiblich)',accFr:['un pote/une pote','une pote/un pote','un pote','une pote'],accDe:['Kumpel','Kumpel (ugs., auch weiblich)']},
+ {fr:'une âme sœur',emoji:'💞',de:'ein Seelenverwandter / eine Seelenverwandte',accFr:['une âme sœur','une âme soeur'],accDe:['Seelenverwandter/Seelenverwandte','Seelenverwandte/Seelenverwandter','Seelenverwandter','Seelenverwandte','Seelenpartner']},
+ {fr:'un meilleur ami / une meilleure amie',emoji:'🥇',de:'ein bester Freund / eine beste Freundin',pair:true,accFr:['un meilleur ami/une meilleure amie','une meilleure amie/un meilleur ami'],accDe:['bester Freund/beste Freundin','beste Freundin/bester Freund','bester Freund','beste Freundin']},
+ {fr:'avoir une bonne relation',emoji:'👍',de:'ein gutes Verhältnis haben',accFr:['avoir une bonne relation'],accDe:['gutes Verhältnis haben','gute Beziehung haben','eine gute Beziehung haben']},
+ {fr:'passer beaucoup de temps ensemble',emoji:'⏱️',de:'viel Zeit miteinander verbringen',accFr:['passer beaucoup de temps ensemble'],accDe:['viel Zeit miteinander verbringen','viel Zeit zusammen verbringen','viel Zeit gemeinsam verbringen','viel Zeit miteinander verbringen']},
+ {fr:'avoir les mêmes intérêts',emoji:'🎯',de:'die gleichen Interessen haben',accFr:['avoir les mêmes intérêts'],accDe:['gleiche Interessen haben','die gleichen Interessen haben','dieselben Interessen haben','die selben Interessen haben','gleiche Interessen teilen']},
+ {fr:'avoir confiance en qn / faire confiance à qn',emoji:'🔐',de:'jdm. vertrauen',accFr:['avoir confiance en qn/faire confiance à qn','faire confiance à qn/avoir confiance en qn','avoir confiance en qn','faire confiance à qn','avoir confiance en quelqu\'un','faire confiance à quelqu\'un'],accDe:['vertrauen','jdm. vertrauen','jemandem vertrauen']},
+ {fr:'comprendre qn',emoji:'🧠',de:'jdn. verstehen',accFr:['comprendre qn','comprendre quelqu\'un'],accDe:['verstehen','jdn. verstehen','jemanden verstehen']},
+ {fr:'défendre qn',emoji:'🛡️',de:'jdn. verteidigen',accFr:['défendre qn','défendre quelqu\'un'],accDe:['verteidigen','jdn. verteidigen','jemanden verteidigen','beschützen']},
+ {fr:'être heureux / heureuse',emoji:'😄',de:'glücklich sein',pair:true,accFr:['être heureux/heureuse','être heureuse/heureux'],accDe:['glücklich sein','glücklich']},
+ {fr:'avoir une mauvaise relation',emoji:'👎',de:'ein schlechtes Verhältnis haben',accFr:['avoir une mauvaise relation'],accDe:['schlechtes Verhältnis haben','schlechte Beziehung haben','eine schlechte Beziehung haben']},
+ {fr:'avoir un conflit / une dispute',emoji:'⚔️',de:'einen Konflikt / einen Streit haben',accFr:['avoir un conflit/une dispute','avoir un conflit','avoir une dispute'],accDe:['Konflikt/Streit haben','Konflikt haben','Streit haben','einen Konflikt haben','einen Streit haben','einen Konflikt / einen Streit haben']},
+ {fr:'piéger qn',emoji:'🪤',de:'jdn. in eine Falle locken / hereinlegen',accFr:['piéger qn','piéger quelqu\'un'],accDe:['in eine Falle locken','hereinlegen','jdn. in eine Falle locken','jdn. hereinlegen','in eine Falle locken/hereinlegen','jdn. in eine Falle locken / hereinlegen']},
+ {fr:'trahir qn',emoji:'🗡️',de:'jdn. verraten',accFr:['trahir qn','trahir quelqu\'un'],accDe:['verraten','jdn. verraten','jemanden verraten']},
+ {fr:'être déçu / déçue',emoji:'😕',de:'enttäuscht sein',pair:true,accFr:['être déçu/déçue','être déçue/déçu'],accDe:['enttäuscht sein','enttäuscht']},
+ {fr:'être malheureux / malheureuse',emoji:'😔',de:'unglücklich sein',pair:true,accFr:['être malheureux/malheureuse','être malheureuse/malheureux'],accDe:['unglücklich sein','unglücklich']},
+ {fr:'finir par se réconcilier',emoji:'🤝',de:'sich schließlich wieder vertragen',accFr:['finir par se réconcilier'],accDe:['schließlich wieder vertragen','sich schließlich wieder vertragen','schließlich versöhnen','sich schließlich versöhnen','am Ende wieder vertragen','sich am Ende wieder vertragen','sich am Ende versöhnen']}
 ];
 
 /* ---------- Aufgaben: Imparfait ---------- */
@@ -647,7 +677,7 @@ function runQuiz(host,cfg){
     const inp=$('input.gap',host);
     const go=()=>{
       if(!inp.value.trim()){inp.focus();return;}
-      const r=de2fr?cmp(inp.value,v.accFr,normFr):cmp(inp.value,v.accDe,normDe);
+      const r=de2fr?cmp(inp.value,v.accFr,normFr):cmp(inp.value,v.accDe.concat(v.de),normDe);
       inp.disabled=true;inp.classList.add(r==='ok'?'ok':'no');
       mark(r==='ok',q.id,10);
       feedback(F,r==='ok',solText(r==='ok',r,de2fr?v.fr:v.de,''));
